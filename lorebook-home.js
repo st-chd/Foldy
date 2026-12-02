@@ -259,6 +259,15 @@ export function createLorebookHome({
         list.querySelectorAll('.foldy-book-row').forEach(row => row.classList.toggle('is-active', active.has(row.dataset.foldyBook)));
     }
 
+    // 로어북 화면의 [새 폴더][불러오기][내보내기][펼치기][접기][일괄 이동] 순서에 맞춰 홈 버튼을 둔다.
+    function placeHomeTools() {
+        const importButton = document.getElementById('foldy_lore_import');
+        const [create, ...rest] = HOME_TOOL_IDS.map(id => document.getElementById(id));
+        if (!importButton || !create || rest.some(element => !element)) return;
+        importButton.before(create);
+        (document.getElementById('foldy_lore_export') || importButton).after(...rest);
+    }
+
     // 로어북 선택이 비면 홈 목록을, 로어북이 열리면 홈 버튼을 보여준다.
     function applyMode() {
         if (!list) return;
@@ -273,6 +282,7 @@ export function createLorebookHome({
             if (element) element.hidden = !home;
         });
         if (home) {
+            placeHomeTools();
             render();
             if (!wasHome) {
                 const container = scrollContainer();

@@ -858,11 +858,7 @@ button[hidden].foldy-lore-collapse-all {
     margin: 0 0 0.35em;
 }
 
-/* 잠긴 항목은 손잡이 자리 없이 이름과 토큰만 둔다. */
-#completion_prompt_manager #completion_prompt_manager_list li.completion_prompt_manager_prompt.foldy-locked-item {
-    grid-template-columns: minmax(0, 1fr) auto;
-}
-
+/* 잠긴 항목은 손잡이를 숨긴다. */
 #completion_prompt_manager #completion_prompt_manager_list li.completion_prompt_manager_prompt .foldy-locked-handle {
     display: none;
 }
@@ -1287,7 +1283,7 @@ button[hidden].foldy-lore-collapse-all {
 /* 로어북 홈 화면 */
 #world_popup.foldy-book-home :is(#world_popup_new, #OpenAllWIEntries, #CloseAllWIEntries,
     #world_backfill_memos, #world_apply_current_sorting, #world_info_sort_order,
-    .foldy-lore-create, .foldy-lore-bundle, .foldy-lore-expand-all, .foldy-lore-collapse-all,
+    .foldy-lore-create, #foldy_lore_export, .foldy-lore-expand-all, .foldy-lore-collapse-all,
     #foldy_lore_root_bulk_move) {
     display: none !important;
 }

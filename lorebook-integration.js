@@ -857,9 +857,18 @@ export function createLorebookBundleActions({
             toastr.error(shapeError);
             return;
         }
-        const { name, owner } = currentLorebookOwner();
+        let { name, owner } = currentLorebookOwner();
+        // 홈 화면처럼 열린 로어북이 없으면 번들에 적힌 이름의 로어북에 적용한다.
+        const fromHome = !name;
+        if (fromHome && getWorldNames().includes(String(bundle.owner || ''))) {
+            name = String(bundle.owner);
+            owner = lorebookOwnerForName(name);
+            migrateLorebookOwner(name, owner);
+        }
         if (!name) {
-            toastr.warning('먼저 로어북을 선택해 주세요.');
+            toastr.warning(bundle.owner
+                ? `"${bundle.owner}" 로어북이 없습니다. 적용할 로어북을 연 뒤 불러와 주세요.`
+                : '먼저 로어북을 선택해 주세요.');
             return;
         }
         const sourceName = String(bundle.owner || '알 수 없는 로어북');
@@ -887,7 +896,7 @@ export function createLorebookBundleActions({
         const matchedTargetCount = new Set(idMap.values()).size;
         const confirmed = await confirmText(
             '로어북 폴더 구조 불러오기',
-            `"${sourceName}"의 폴더 구조를 현재 로어북 "${name}"에 적용할까요? 로어북 내용은 바뀌지 않습니다.\n\n${importedLayoutSummary({
+            `"${sourceName}"의 폴더 구조를 ${fromHome ? '' : '현재 '}로어북 "${name}"에 적용할까요? 로어북 내용은 바뀌지 않습니다.\n\n${importedLayoutSummary({
                 currentLabel: '현재 항목',
                 currentOnlyLabel: '현재 로어북에만 있는 항목',
                 currentCount: currentIds.length,
@@ -904,7 +913,12 @@ export function createLorebookBundleActions({
         const renameTracker = createFolderRenameTracker();
         const layout = mergeImportedLayout(currentLayout, importedLayout, currentIds, renameTracker.options);
         await persistLoreLayout(owner, layout);
-        queueLoreRender();
+        if (fromHome) {
+            // 적용한 결과를 바로 볼 수 있게 그 로어북을 연다.
+            $('#world_editor_select').val(String(getWorldNames().indexOf(name))).trigger('change');
+        } else {
+            queueLoreRender();
+        }
         renameTracker.notify();
         toastr.success('로어북 폴더 구조를 불러왔습니다.');
     }
