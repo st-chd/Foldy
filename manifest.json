@@ -1,5 +1,5 @@
 {
-    "display_name": "Foldy",
+    "display_name": "폴디",
     "description": "프롬프트, 로어북, 정규식에 폴더를 추가합니다.",
     "loading_order": 20,
     "requires": [],
@@ -7,7 +7,7 @@
     "js": "index.js",
     "css": "style.css",
     "author": "CH",
-    "version": "1.10.3",
+    "version": "1.10.4",
     "homePage": "https://github.com/st-chd/Foldy",
     "hooks": {
         "activate": "init",

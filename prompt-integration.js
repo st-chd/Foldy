@@ -28,12 +28,13 @@ export function reconcilePromptOrder(layout, manager) {
     return freshLayout;
 }
 
-// 잠긴 폴더의 프롬프트는 끌기·연결 해제·편집·토글을 없애고 토큰 수만 남긴다.
+// 잠긴 폴더의 프롬프트는 끌기·연결 해제·토글을 없애고, 내용을 볼 수 있게 연필만 남긴다.
 function lockPromptItem(item) {
     item.classList.add('foldy-locked-item');
     item.querySelector(':scope > .drag-handle')?.classList.replace('drag-handle', 'foldy-locked-handle');
-    // 조작 아이콘 칸을 통째로 없애 이름에 그 공간을 준다.
-    item.querySelector(':scope > span > .prompt_manager_prompt_controls')?.parentElement.remove();
+    // 연필이 없는 항목도 빈 칸은 남겨 토큰 수 위치를 다른 줄과 맞춘다.
+    const controls = item.querySelector(':scope > span > .prompt_manager_prompt_controls');
+    controls?.querySelectorAll(':scope > :not(.prompt-manager-edit-action)').forEach(element => element.remove());
 }
 
 function setPromptToolbarSummary(toolbar, layout, visibleItemIds = null) {
